@@ -4,17 +4,24 @@
 
 ![Gallery 30 展馆封面](cover.png)
 
-王先生制作 · Windows x64 · 离线单人 · v2.5.7 Beta
+王先生制作 · Windows x64 · 离线单人 · **v2.6 Beta 共用版**
 
 在雷奥奈达拥有一间私人汽车展览馆。左右各十五席，分段亮灯。第一辆停什么，由你决定。
 
+> **V2.6 是共用版 Beta。** 安装进你正在用的 VODKA 目录，从原来的 VODKA 启动器进入 PLAYER，使用真实存档并与其他 MOD 共用 VISE 0.9.8。**尚未完成整局实机验证**，尝鲜前请先备份存档与 `scripts\.data\gallery30_play.json`。
+
 ## 下载与安装
 
-请打开本仓库的 **Releases**，选择 **v2.5.7-beta**。新手下载 `Gallery30-Setup.exe`，手动安装下载 `Gallery30-Manual.zip`。GitHub 自动生成的 Source code 压缩包仅含源码和文档。
+请打开本仓库的 **Releases**，选择 **v2.6-beta**。新手下载 `Gallery30-Setup.exe`，手动安装下载 `Gallery30-Manual.zip`。完整说明见 [Release Notes](Release-Notes-v2.6.md) 与包内 `README.txt`。
 
-1. 先运行原版并保存一次，退出游戏，备份存档。测试环境为游戏 1.0.2.1、VODKA 0.9.1、[VISE Runner 0.9.8](https://github.com/letilav0/VISE/releases/tag/v0.9.8)。按 VISE 自带说明完成前置安装。无需 AllGarages99。
-2. 图形版打开安装器，选择 `vodka.exe`，点击「检查并安装」。手动版把完整的 `Gallery30` 文件夹解压到 `vodka.exe` 旁。两种方式选一种。
-3. 每次从 `Gallery30/Gallery30.exe` 启动，首次选择是否复制已有存档，进入 PLAYER 后等待加载。进度独立保存，原版启动器不会加载展馆，其他 MOD 不会自动同步。
+**适用环境**：Windows 64 位；GTA VI **1.0.2.1** 离线单人；VODKA **0.9.1**；**VISE Runner 0.9.8（必需）**。旧版 VISE 请先备份再升级：[VISE 0.9.8](https://github.com/letilav0/VISE/releases/tag/v0.9.8)。AllGarages99 不是前置。
+
+1. 关闭游戏，先备份真实存档。
+2. 运行 `Gallery30-Setup.exe`，点「浏览」选中平时使用的 `vodka.exe`，点「检查并安装」。  
+   手动版：把 `Gallery30-Manual.zip` 里的 `scripts\` 和 `mods\` 直接解压到 VODKA 根目录（没有顶层 `Gallery30\` 文件夹）。
+3. 以后照常从**原来的 VODKA 启动器**进入 PLAYER，不用再找 `Gallery30.exe`。手机里很快会出现 **GALLERY**；展馆场景约 5–10 秒搭好，再逐步还原已登记的展车。
+
+**旧 V2.5.7 独立版用户**：不要用旧 `Gallery30-Setup.exe` 安装 V2.6；旧 `Gallery30\` 文件夹留作备份。若 `VODKA\scripts\` 里有 `play240.luau`、`gallery230.luau` 或 `shutter_visible221.luau`，请先备份并移走，否则安装器会停止。旧独立版的存档副本与馆藏**不会自动迁移**；`scripts\.data\play240.json` 手动复制为 `scripts\.data\gallery30_play.json` 的说明见 Release Notes（未实机验证）。
 
 ## 从第一辆车开始
 
@@ -27,10 +34,19 @@
 
 以上操作均长按 0.8 秒。请使用未在原版登记、没有战利品的车辆。登记后继续驾驶，手机显示馆外并预留车位。换车前让所有人下车，等上次派车满 60 秒。回馆时自动整备车辆。
 
-## 测试范围与数据
+## 数据与卸载
 
-登记行按位置触发，仅适配大围栏喷漆室。原版归属识别可能漏判，避免跨系统重复登记。一次支持一辆馆外车。严重外观损坏、特殊车型和完整分期周期仍需实测。程序未签名，请核对 Release 中的校验表。
+- 购馆、分期、藏车和叫车冷却记录：`VODKA\scripts\.data\gallery30_play.json`（VISE 存储，不在游戏存档里）。
+- 更新/卸载前先正常退出游戏，备份真实存档与 `gallery30_play.json`。
+- 卸载：关闭游戏，运行 `Gallery30-Setup.exe`，选同一个 `vodka.exe`，点「卸载此版本」。只删除与本版清单 SHA-256 完全一致的展馆文件；修改过的文件、存档、馆藏和其他 MOD 会保留。旧版与冲突文件不会被覆盖——安装器发现同名不同内容会停止并给出路径。
 
-更新或卸载前，先归还车辆并退出游戏，一起备份 `Gallery30/runtime/data` 和 `Gallery30/runtime/scripts/.data`。卸载时移走 Gallery30 文件夹即可。反馈请附版本、车型、复现步骤和相关日志片段，遮盖个人信息。
+## 测试范围与限制
 
-[版本记录](CHANGELOG.md) · [源码及资源说明](BUILD.md)
+- V2.6 只做了静态审查、沙盒安装/卸载测试与真实目录安装验证；**游戏内流程（手机显示、过场、灯光、扣款、登记、叫车及与其他 MOD 同时运行）尚未实机确认**。
+- 过场改用 VISE 游戏内界面绘制；若 `gameui.picture_load` 不接受 JPG，会退回卷帘动画；若绘制后端失败，进出可能约 2.5 秒后取消。
+- 场景约 5–10 秒搭好；若约 24 秒后提示「展馆资源未就绪」，手机/购馆仍可用，但灯光与入馆不可用，请检查 VISE 0.9.8 与 `mods\stream\Gallery30` 是否完整后重启。
+- 记录默认上限 64 KiB；30 车满馆是否够用未实机验证。建议在 `vise.ini` 的 `[luau]` 显式设置 `max_source_bytes = 524288` 与 `max_storage_bytes = 131072`（本版不会自动改 `vise.ini`）。
+- 初始化/存储错误可能只写入 `vise.log`，游戏内没有提示。反馈请附版本、复现步骤、日志片段，并遮盖个人信息。
+- 程序与安装器未签名，请核对 Release 中的 SHA-256。
+
+[版本记录](CHANGELOG.md) · [源码及构建说明](BUILD.md) · [V2.6 Release Notes](Release-Notes-v2.6.md) · [PortWatch 页面](https://portwatch-vi.xyz/mods/#gallery-30-private-car-gallery)

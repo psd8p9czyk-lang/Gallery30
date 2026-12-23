@@ -1,0 +1,13 @@
+/build/
+/dist/
+**/runtime/
+**/.data/
+**/saves/
+*.log
+*.exe
+*.dll
+*.asi
+*.zip
+*.mp4
+*.bak
+.vs/

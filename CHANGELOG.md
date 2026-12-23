@@ -1,6 +1,23 @@
 # 版本记录
 
-## v2.5.7-beta · Gallery 30 私人汽车展览馆
+## v2.6-beta · Gallery 30 私人汽车展览馆（共用版）
+
+三十席，留给舍不得卖的车。王先生制作。
+
+- **共用安装**：不再自带独立 `Gallery30.exe`、私有运行时和存档副本；直接装进真实 VODKA 的 `scripts\` 与 `mods\stream\Gallery30\`，从原来的 VODKA 启动器进入，使用真实存档并与其他已启用 MOD 共用 VISE。
+- **VISE Runner 0.9.8 成为硬性前置**：购馆与分期使用 0.9.8 的 `VISE::_BANK_DEBIT` 接口；安装器检查完整 VISE 0.9.8 与所需库文件。
+- **场景改为游戏内就绪**：进入 PLAYER 后约 1 秒出现手机 GALLERY；约 5–10 秒在原地搭好 57 组展馆模型，再还原展车。场景未就绪时不再隐藏购买/还款入口。
+- **过场改由 VISE 游戏内界面绘制**：192 帧 24 fps 的 REVEAL / EXIT 序列与 WAV，不再需要 `ShutterMask.exe`；保留图文回退与失败取消。
+- **新安装器**：530 个文件逐项 SHA-256；同哈希跳过、同名不同内容停止并给出路径；检查旧脚本冲突、重复流式模型、VISE 版本与 `vise.ini` 上限；卸载只删清单一致文件并清理空目录；不自动备份、不改 `vise.ini`。
+- **稳定性修复**：boot 恢复冲突时手机 GALLERY 与「待恢复冲突」页可达；银行暂时不可用不再留下永久「待核对」；恢复文字 HUD；过场绘制失败不再误判已遮盖。
+- **数据位置**：记录存入 `VODKA\scripts\.data\gallery30_play.json`；旧独立版 `Gallery30\runtime\scripts\.data\play240.json` 不会自动迁移，需手动作备份/迁移（见 Release Notes，未实机验证）。
+- **未实机验证**：本版仅通过静态审查、沙盒安装/卸载测试与真实目录安装校验；手机显示、过场衔接、灯光、扣款、登记、叫车及与其他 MOD 共存仍需实机测试。
+
+发布文件：`Gallery30-Setup.exe`、`Gallery30-Manual.zip`、`README.txt`、`Release-Notes.md`、`Gallery30-SHA256.txt`。适用 GTA VI 1.0.2.1 离线单人、VODKA 0.9.1、VISE Runner 0.9.8，Windows 64 位。
+
+---
+
+## v2.5.7-beta · Gallery 30 私人汽车展览馆（独立版）
 
 三十席，留给舍不得卖的车。王先生制作。
 

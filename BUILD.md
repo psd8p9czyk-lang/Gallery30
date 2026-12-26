@@ -1,6 +1,29 @@
 # 源码及构建说明
 
-## V2.7 正式版（当前版本）
+## V2.9（当前版本）
+
+当前源码快照位于 `src/v2.9/`，取自 2026-12-27 的 Release29 构建目录：
+
+- `build.py`、`dispatch_fix.py`、`delivery_fix.py`、`purchase-mods.luau`、`road-handover.luau`、`missing.luau`、`watch.luau` — V2.9 的生成/补丁步骤。
+- `play27.luau`（= V2.7/V2.8 原版 `gallery30_play.luau`，`3B84BC1C…`）、`phone28.luau`（`51714A65…`）、`em034.luau`（Elite Motors 0.3.4 的 play 基线，`61C726AA…`）— 构建基线。
+  V2.9 **没有**合并另发的“灯光热修1”（`retain30` / `CLAIM MISS` / `STALE CLAIM`）；`build.py` 里仍有相应断言，灯光资源与进馆开灯条件保持原版。
+- `pack.py`、`manual.py`、`Setup28.cs`、`Setup.cs`、`files.sha256`（基线清单 530 行）、`hashes`（最终 payload 清单 531 行）— 打包与安装器。
+- `scripts/` — 发布时生成的最终 Luau：`gallery30_play.luau`（241,928 B）、`gallery30_phone.luau`（77,635 B）、`gallery30_lights.luau`、`lib/gallery30_cut.luau`、`lib/gallery30_scene.luau`。
+- `check-delivery.py`、`check-dispatch.py`、`test-exit.py` — 本次的模拟检查脚本。
+
+构建时 `build.py` 依赖外部基线 `V280-Phone/payload.zip` 与 `EliteMotors/v03/package`（不随仓库分发）；
+`pack.py` 生成 `payload.zip`、`hashes` 与 `Setup.cs`；`manual.py` 生成手动 ZIP；随后在 Windows x64 + .NET Framework 4.x 下用
+`csc` 把 `hashes`（资源名 `hashes`）与 `payload.zip`（资源名 `package`）嵌入 `Setup.cs`，得到 `Gallery30-V2.9-Setup.exe`。
+最终发布附件按 V2.7 的惯例使用 `Gallery30-Setup.exe` / `Gallery30-Manual.zip`（与 `Gallery30-V2.9-*` 同名文件的字节/哈希一致）。
+
+发布物与校验：
+
+- `Gallery30-Setup.exe` = `Gallery30-V2.9-Setup.exe`，SHA-256 `9EF4A684CDDD8650720AD7ACEB33ED7F06328965F40947278E52B288ADA083DD`
+- `Gallery30-Manual.zip` = `Gallery30-V2.9-Manual.zip`，SHA-256 `8363946BD2C999DB13C02E7B7AE9151A93F9DD56416D8038E9AC78987B5A6B29`
+- Release 的 `Gallery30-SHA256.txt` 为最终发布附件校验表；`src/v2.9/hashes` 是 payload 逐文件校验表（531 行）。
+- V2.9 的验证范围：脚本编译、实存档副本模拟、提额组件模拟、临时目录安装/升级/卸载验证；**尚未进行游戏内完整实测**。
+
+## V2.7 正式版（历史）
 
 当前源码位于 `src/v2.7/`；`src/v2.6/` 保留为 V2.6 Beta 源码，仓库 `src/modules/`、`src/G.cs`、`src/Shutter.cs` 保留为 v2.5.7 独立版源码。
 
